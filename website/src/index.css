@@ -193,8 +193,8 @@ body {
 /* The rotating CryoCore title fills its entire stage with lime. */
 .innovation-word-stage > div:first-child {
   background: #a3e635;
-  color: #fff;
-  --color-cream: #fff;
-  --color-lemon: #fff;
-  --color-white: #fff;
+  color: #000;
+  --color-cream: #000;
+  --color-lemon: #000;
+  --color-white: #000;
 }
