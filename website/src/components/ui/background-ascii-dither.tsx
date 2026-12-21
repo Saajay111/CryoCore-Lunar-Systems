@@ -21,8 +21,8 @@ const BAYER = [
 export function BackgroundAsciiDither({
   className,
   cell = 14,
-  baseColor = "20,52,122",
-  accentColor = "20,110,255",
+  baseColor = "43,43,43",
+  accentColor = "163,230,53",
   baseAlpha = 0.62,
 }: {
   className?: string

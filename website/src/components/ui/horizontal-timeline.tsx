@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
  * a glowing progress line fills along it, and each milestone reveals (node pops, content rises)
  * as it enters. Falls back to a plain stacked timeline with reduced motion / when nothing overflows.
  * Modelled on 21st.dev "timeline" by hyperiux (install blocked by the free daily limit), without
- * the Lenis / GSAP dependencies — Motion springs provide the smoothing.
+ * the Lenis / GSAP dependencies : Motion springs provide the smoothing.
  */
 export type TimelineItem = { key: string; filled?: boolean; content: ReactNode }
 
@@ -32,7 +32,7 @@ function Milestone({ item, width }: { item: TimelineItem; width: string }) {
         className="absolute left-0 top-0 flex h-3.5 w-3.5 items-center justify-center"
       >
         {item.filled && <span className="absolute h-3.5 w-3.5 animate-ping rounded-full bg-lemon/40" />}
-        <span className={cn("h-3.5 w-3.5 rounded-full border", item.filled ? "border-lemon bg-lemon shadow-[0_0_14px_rgba(242,234,30,0.8)]" : "border-lemon/60 bg-navy")} />
+        <span className={cn("h-3.5 w-3.5 rounded-full border", item.filled ? "border-lemon bg-lemon shadow-[0_0_14px_rgba(163,230,53,0.8)]" : "border-lemon/60 bg-navy")} />
       </motion.span>
       {item.content}
     </motion.div>
@@ -80,10 +80,10 @@ export function HorizontalTimeline({
         <motion.div ref={track} style={pinned ? { x } : undefined} className={cn("relative flex w-max min-w-full pr-24", padL)}>
           <div className="absolute left-0 right-0 top-[7px] h-px bg-white/12" />
           {pinned ? (
-            <motion.div style={{ scaleX: fill }} className="absolute left-0 right-0 top-[7px] h-px origin-left bg-gradient-to-r from-lemon via-lemon to-lemon-light shadow-[0_0_10px_rgba(242,234,30,0.7)]" />
+            <motion.div style={{ scaleX: fill }} className="absolute left-0 right-0 top-[7px] h-px origin-left bg-gradient-to-r from-lemon via-lemon to-lemon-light shadow-[0_0_10px_rgba(163,230,53,0.7)]" />
           ) : (
             <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 1.6, ease: "easeOut" }}
-              className="absolute left-0 right-0 top-[7px] h-px origin-left bg-gradient-to-r from-lemon via-lemon to-lemon-light shadow-[0_0_10px_rgba(242,234,30,0.7)]" />
+              className="absolute left-0 right-0 top-[7px] h-px origin-left bg-gradient-to-r from-lemon via-lemon to-lemon-light shadow-[0_0_10px_rgba(163,230,53,0.7)]" />
           )}
           {items.map((it) => <Milestone key={it.key} item={it} width={itemWidth} />)}
         </motion.div>

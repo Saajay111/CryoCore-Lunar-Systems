@@ -23,7 +23,7 @@ export function LightSpeed({ className, count = 240, speed = 0.42 }: { className
     const rnd = (a: number, b: number) => a + Math.random() * (b - a)
     const mk = (): Star => ({ a: rnd(0, Math.PI * 2), z: rnd(0.04, 1), v: rnd(0.5, 1.5), hue: Math.random() })
     const stars: Star[] = Array.from({ length: count }, mk)
-    const palette = ["98,167,234", "244,248,255", "98,167,234", "242,234,30"]
+    const palette = ["163,230,53", "255,255,255", "163,230,53", "163,230,53"]
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)

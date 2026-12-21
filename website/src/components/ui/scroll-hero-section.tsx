@@ -31,14 +31,10 @@ export function WordHeroPage({ prefix, items, outro, className }: { prefix: stri
   const y = useTransform(p, (v) => `${-at(v) * 1.15}em`)
   useMotionValueEvent(p, "change", (v) => setActive(Math.round(at(v))))
 
-  const grid =
-    "absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_50%_40%,black_20%,transparent_80%)]"
-
   return (
-    <div className={cn("relative bg-navy text-cream", className)}>
+    <div className={cn("relative text-cream", className)}>
     <div ref={track} className="relative" style={{ height: reduce ? undefined : `${items.length * 55 + 60 + (outro ? 100 : 0)}vh` }}>
       <div className={cn("overflow-hidden", reduce ? "relative py-24" : "sticky top-0 h-screen")}>
-        <div aria-hidden className={grid} />
         <div className={cn(
           "font-display relative mx-auto flex h-full max-w-7xl flex-col px-6 text-[clamp(2.6rem,7.2vw,6.5rem)] font-bold leading-[1.15] tracking-tight md:flex-row md:items-start md:gap-[0.3em] md:px-10",
           !reduce && "pt-[28vh] md:pt-[calc(50vh-0.575em)]",
@@ -57,9 +53,9 @@ export function WordHeroPage({ prefix, items, outro, className }: { prefix: stri
       </div>
     </div>
     {outro && (
-      <div ref={page} style={{ background: "transparent" }} className={cn("on-white relative isolate z-10 flex min-h-screen flex-col justify-center", !reduce && "-mt-[100vh]")}>
+      <div ref={page} style={{ background: "transparent" }} className={cn("on-dark relative isolate z-10 flex min-h-screen flex-col justify-center", !reduce && "-mt-[100vh]")}>
         <motion.div aria-hidden style={reduce ? undefined : { scale, borderTopLeftRadius: radius, borderTopRightRadius: radius, originY: 1 }}
-          className="absolute inset-0 -z-20 bg-[#ffffff] shadow-[0_-30px_80px_rgba(4,10,32,0.45)]" />
+          className="absolute inset-0 -z-20 bg-background shadow-[0_-30px_80px_rgba(11,11,11,0.45)]" />
         <motion.div style={reduce ? undefined : { opacity: reveal, scale, originY: 1 }} className="absolute inset-0 -z-10">
           <FloatingPaths position={-1} className="!z-0" />
         </motion.div>

@@ -161,3 +161,4 @@ website/node_modules/
 website/dist/
 .vercel
 .env*
+.gstack/

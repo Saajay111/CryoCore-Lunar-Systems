@@ -5,7 +5,7 @@ import { HorizontalTimeline, type TimelineItem } from "@/components/ui/horizonta
 import { SectionHeading, Eyebrow } from "./shared";
 
 const specs: { label: string; value: number | string; unit?: string }[] = [
-  { label: "Project designation", value: "CC—01" },
+  { label: "Project designation", value: "CC-01" },
   { label: "Concept pod length", value: 280, unit: "mm" },
   { label: "Concept pod diameter", value: 80, unit: "mm" },
   { label: "Target burial depth", value: 300, unit: "mm" },
@@ -50,20 +50,19 @@ const devItems: TimelineItem[] = dev.map(([n, t, d, st]) => ({
 
 export function Engineering() {
   return (
-    <section id="engineering" className="on-white relative isolate">
+    <section id="engineering" className="on-dark relative isolate">
       <FloatingPaths position={1} />
       <HorizontalTimeline
         items={specItems}
         itemWidth="min(72vw, 21rem)"
         header={<div className="pt-20 md:pt-24"><SectionHeading eyebrow="03 / Engineering" title="Designed with" em="purpose." summary="The current dimensions define a starting envelope for CAD development. The design will evolve as components are modeled and evaluated." /></div>}
-        footer={<p className="text-xs text-muted">Preliminary concept parameters — subject to CAD refinement and engineering validation. These are not verified flight specifications.</p>}
+        footer={<p className="text-xs text-muted">Preliminary concept parameters, subject to CAD refinement and engineering validation. These are not verified flight specifications.</p>}
       />
 
-      {/* design philosophy — open typographic block, hairlines only */}
+      {/* design philosophy : open typographic block, hairlines only */}
       <div className="mx-auto w-full max-w-7xl px-6 py-12 md:px-10 md:py-16">
         <BlurFade inView>
-          <div className="relative overflow-hidden border-y border-white/10 py-16 md:py-24">
-            <div className="pointer-events-none absolute -right-20 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(98,167,234,0.22),transparent_65%)] blur-2xl" />
+          <div className="glow-edge glow-edge-right relative overflow-hidden border-y border-white/10 py-16 md:py-24">
             <Eyebrow className="relative mb-5">Design philosophy</Eyebrow>
             <h3 className="font-display relative max-w-4xl text-4xl font-semibold leading-[1.02] md:text-6xl">Make the environment part of the solution.</h3>
             <p className="relative mt-8 max-w-3xl text-lg leading-relaxed text-muted">

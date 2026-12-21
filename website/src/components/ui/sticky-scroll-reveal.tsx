@@ -48,13 +48,13 @@ export const StickyScroll = ({
   });
 
   const backgroundColors = [
-    "#0c1b48", "#161f3e", "#12265e", "#151d3a",
+    "#191919", "#191919", "#222222", "#181818",
   ];
   const linearGradients = [
-    "linear-gradient(to bottom right, #1a3172, #0c1b48)",
-    "linear-gradient(to bottom right, #26356a, #0c1b48)",
-    "linear-gradient(to bottom right, #2c3560, #0c1b48)",
-    "linear-gradient(to bottom right, #4a2c3f, #0c1b48)",
+    "linear-gradient(to bottom right, #2a2a2a, #191919)",
+    "linear-gradient(to bottom right, #2b2b2b, #191919)",
+    "linear-gradient(to bottom right, #2a2a2a, #191919)",
+    "linear-gradient(to bottom right, #4a2c3f, #191919)",
   ];
 
   const [backgroundGradient, setBackgroundGradient] = useState(

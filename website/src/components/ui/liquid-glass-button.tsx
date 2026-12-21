@@ -209,7 +209,7 @@ const colorVariants: Record<
     inner: "bg-gradient-to-b from-primary via-secondary to-muted",
     button: "bg-gradient-to-b from-primary to-primary/40",
     textColor: "text-white",
-    textShadow: "[text-shadow:_0_-1px_0_rgb(30_58_138_/_100%)]",
+    textShadow: "[text-shadow:_0_-1px_0_rgb(77_124_15_/_100%)]",
   },
   success: {
     outer: "bg-gradient-to-b from-[#005A43] to-[#7CCB9B]",

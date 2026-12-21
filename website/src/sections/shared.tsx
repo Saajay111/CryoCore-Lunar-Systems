@@ -18,7 +18,7 @@ export function SectionHeading({ eyebrow, title, em, summary, tone = "navy" }: {
       <BlurFade inView>
         <Eyebrow className={cn("mb-5", g && "text-navy [&>span]:bg-navy")}>{eyebrow}</Eyebrow>
         <h2 className="font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
-          {title} <em className="font-medium not-italic text-lemon">{em}</em>
+          {title} <em className={cn("font-medium not-italic text-lemon", g && "text-white")}>{em}</em>
         </h2>
       </BlurFade>
       {summary && (

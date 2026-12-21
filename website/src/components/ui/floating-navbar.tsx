@@ -35,14 +35,7 @@ export const FloatingNav = ({
           transition={{ duration: 0.3, ease: "easeOut" }}
           className={cn("fixed inset-x-0 top-5 z-[5000] mx-auto flex max-w-fit px-2", className)}
         >
-          <nav aria-label="Section navigation" className="flex items-center gap-1 rounded-full border border-white/15 bg-navy/85 py-1.5 pl-4 pr-1.5 shadow-[0_10px_30px_rgba(4,10,32,0.35)] backdrop-blur-md">
-            <span className="mr-2 hidden items-center gap-2 border-r border-white/10 pr-4 sm:flex">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lemon/60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-lemon" />
-              </span>
-              <span className="font-display text-[10px] tracking-[0.25em] text-cream/70">CC—01</span>
-            </span>
+          <nav aria-label="Section navigation" className="flex items-center gap-1 rounded-full border border-white/15 bg-navy/85 p-1.5 shadow-[0_10px_30px_rgba(11,11,11,0.35)] backdrop-blur-md">
             {navItems.map((n) => {
               const on = active === n.link.slice(1);
               return (

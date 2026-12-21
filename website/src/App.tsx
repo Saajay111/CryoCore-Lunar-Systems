@@ -1,7 +1,9 @@
 import { LiquidGlassFilter } from "@/components/ui/liquid-glass-filter";
+import { ParticleDrift } from "@/components/ui/particle-drift";
 import { FloatingNav } from "@/components/ui/floating-navbar";
 import { Opening } from "@/sections/Opening";
-import { Hero } from "@/sections/Hero";
+import { Airlock } from "@/sections/Airlock";
+import { HardwareStory } from "@/sections/HardwareStory";
 import { Intro } from "@/sections/Intro";
 import { Innovation } from "@/sections/Innovation";
 import { Engineering } from "@/sections/Engineering";
@@ -18,6 +20,7 @@ const navItems = [
 export default function App() {
   return (
     <>
+      <ParticleDrift className="fixed inset-0 -z-10" />
       <LiquidGlassFilter />
       <Opening />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[9999] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-black">
@@ -25,7 +28,8 @@ export default function App() {
       </a>
       <FloatingNav navItems={navItems} />
       <main id="main">
-        <Hero />
+        <Airlock />
+        <HardwareStory />
         <Intro />
         <Innovation />
         <Engineering />

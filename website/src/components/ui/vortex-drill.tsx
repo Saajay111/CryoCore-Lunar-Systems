@@ -10,7 +10,7 @@ import type { PodRenderer } from "./pod-renderer"
  * along its axis. `progress` (0–1, e.g. scroll progress) drives both depth and auger rotation, so
  * the drill moves with every bit of scroll: surface → ~30 cm target at 0.96 · "protect" rings ≥0.84
  * Inspired by 21st.dev "prismatic-display" (Vortex topology) by daiwiikharihar.
- * Schematic illustration only — not a simulation or test result.
+ * Schematic illustration only : not a simulation or test result.
  */
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 export const depthAt = (p: number) => clamp(p / 0.96) // linear: never pauses while scrolling
@@ -29,7 +29,7 @@ function strut(ctx: CanvasRenderingContext2D, x1: number, y1: number, x2: number
 }
 
 function footpad(ctx: CanvasRenderingContext2D, x: number, y: number, u: number) {
-  ctx.fillStyle = "#c9d3ea"
+  ctx.fillStyle = "#dadada"
   ctx.beginPath(); ctx.ellipse(x, y, 9 * u, 2.8 * u, 0, 0, Math.PI * 2); ctx.fill()
 }
 
@@ -37,42 +37,42 @@ function footpad(ctx: CanvasRenderingContext2D, x: number, y: number, u: number)
 function drawRigBack(ctx: CanvasRenderingContext2D, r: Rig, u: number) {
   const { x, ground, topY, half, deckY, rx, ry } = r
   for (const s of [-1, 1]) {
-    strut(ctx, x + s * rx * 0.55, deckY - ry * 0.8, x + s * rx * 1.25, ground - 7 * u, 2.5 * u, "#52689f")
+    strut(ctx, x + s * rx * 0.55, deckY - ry * 0.8, x + s * rx * 1.25, ground - 7 * u, 2.5 * u, "#787878")
     footpad(ctx, x + s * rx * 1.25, ground - 6 * u, u * 0.8)
   }
-  ctx.strokeStyle = "#7e93c4"; ctx.lineWidth = 4 * u
+  ctx.strokeStyle = "#a1a1a1"; ctx.lineWidth = 4 * u
   ctx.beginPath(); ctx.ellipse(x, deckY, rx, ry, 0, Math.PI, Math.PI * 2); ctx.stroke()
 
   // twin guide rails with lattice bracing, outside the pod's fins
   const bays = 5, step = (deckY - topY) / bays
   for (const s of [-1, 1]) {
     const rail = x + s * half, outer = rail + s * 8 * u
-    strut(ctx, rail, deckY, rail, topY, 3 * u, "#dfe6f5")
-    strut(ctx, outer, deckY, outer, topY, 1.5 * u, "#7e93c4")
-    for (let i = 0; i < bays; i++) strut(ctx, i % 2 ? outer : rail, topY + i * step, i % 2 ? rail : outer, topY + (i + 1) * step, u, "#7e93c4")
+    strut(ctx, rail, deckY, rail, topY, 3 * u, "#efefef")
+    strut(ctx, outer, deckY, outer, topY, 1.5 * u, "#a1a1a1")
+    for (let i = 0; i < bays; i++) strut(ctx, i % 2 ? outer : rail, topY + i * step, i % 2 ? rail : outer, topY + (i + 1) * step, u, "#a1a1a1")
 
     // solar wing on a short boom
     const inner = outer + s * 12 * u, w = s * 46 * u, y = topY + step * 0.7, h = 26 * u
-    strut(ctx, outer, y + h * 0.5, inner, y + h * 0.5, 2 * u, "#c9d3ea")
+    strut(ctx, outer, y + h * 0.5, inner, y + h * 0.5, 2 * u, "#dadada")
     ctx.beginPath(); ctx.moveTo(inner, y); ctx.lineTo(inner + w, y - 9 * u); ctx.lineTo(inner + w, y + h - 9 * u); ctx.lineTo(inner, y + h); ctx.closePath()
-    ctx.fillStyle = "#21408f"; ctx.fill()
-    ctx.strokeStyle = "#f2ea1e"; ctx.lineWidth = u; ctx.stroke()
+    ctx.fillStyle = "#4d7c0f"; ctx.fill()
+    ctx.strokeStyle = "#a3e635"; ctx.lineWidth = u; ctx.stroke()
     for (let i = 1; i < 4; i++) {
       const cx = inner + (w * i) / 4, cy = y - (9 * u * i) / 4
-      strut(ctx, cx, cy, cx, cy + h, 0.7 * u, "rgba(98,167,234,0.9)")
+      strut(ctx, cx, cy, cx, cy + h, 0.7 * u, "rgba(163,230,53,0.9)")
     }
-    strut(ctx, inner, y + h / 2, inner + w, y + h / 2 - 9 * u, 0.7 * u, "rgba(98,167,234,0.9)")
+    strut(ctx, inner, y + h / 2, inner + w, y + h / 2 - 9 * u, 0.7 * u, "rgba(163,230,53,0.9)")
   }
 
   // gantry beam, winch drum and antenna
-  strut(ctx, x - half - 8 * u, topY, x + half + 8 * u, topY, 5 * u, "#dfe6f5")
-  ctx.fillStyle = "#f2ea1e"
+  strut(ctx, x - half - 8 * u, topY, x + half + 8 * u, topY, 5 * u, "#efefef")
+  ctx.fillStyle = "#a3e635"
   ctx.beginPath(); ctx.roundRect(x - 10 * u, topY - 5 * u, 20 * u, 11 * u, 3 * u); ctx.fill()
   const ax = x + half * 0.7
-  strut(ctx, ax, topY, ax, topY - 13 * u, 1.5 * u, "#c9d3ea")
-  ctx.fillStyle = "#dfe6f5"
+  strut(ctx, ax, topY, ax, topY - 13 * u, 1.5 * u, "#dadada")
+  ctx.fillStyle = "#efefef"
   ctx.beginPath(); ctx.ellipse(ax + 3 * u, topY - 17 * u, 4 * u, 8 * u, 0.7, 0, Math.PI * 2); ctx.fill()
-  ctx.fillStyle = "#f2ea1e"
+  ctx.fillStyle = "#a3e635"
   ctx.beginPath(); ctx.arc(ax + 8 * u, topY - 21 * u, 2 * u, 0, Math.PI * 2); ctx.fill()
 }
 
@@ -80,13 +80,13 @@ function drawRigBack(ctx: CanvasRenderingContext2D, r: Rig, u: number) {
 function drawRigFront(ctx: CanvasRenderingContext2D, r: Rig, u: number) {
   const { x, ground, deckY, rx, ry } = r
   ctx.lineCap = "butt"
-  ctx.strokeStyle = "#dfe6f5"; ctx.lineWidth = 7 * u
+  ctx.strokeStyle = "#efefef"; ctx.lineWidth = 7 * u
   ctx.beginPath(); ctx.ellipse(x, deckY, rx, ry, 0, 0, Math.PI); ctx.stroke()
-  ctx.strokeStyle = "#f2ea1e"; ctx.lineWidth = 1.5 * u
+  ctx.strokeStyle = "#a3e635"; ctx.lineWidth = 1.5 * u
   ctx.beginPath(); ctx.ellipse(x, deckY + 3 * u, rx, ry, 0, 0, Math.PI); ctx.stroke()
   for (const s of [-1, 1]) {
-    strut(ctx, x + s * rx, deckY, x + s * rx * 1.75, ground + 3 * u, 3.5 * u, "#dfe6f5")
-    strut(ctx, x + s * rx * 0.72, deckY + ry * 0.7, x + s * rx * 1.45, ground - u, 1.5 * u, "#7e93c4")
+    strut(ctx, x + s * rx, deckY, x + s * rx * 1.75, ground + 3 * u, 3.5 * u, "#efefef")
+    strut(ctx, x + s * rx * 0.72, deckY + ry * 0.7, x + s * rx * 1.45, ground - u, 1.5 * u, "#a1a1a1")
     footpad(ctx, x + s * rx * 1.75, ground + 4 * u, u)
   }
 }
@@ -118,7 +118,7 @@ export function VortexDrill({ progress, className }: { progress: MotionValue<num
     }
 
     const N = 30, M = 64
-    const NEAR = [98, 167, 234], FAR = [62, 92, 190]
+    const NEAR = [198, 255, 0], FAR = [77, 124, 15]
     const mix = (t: number) => NEAR.map((c, i) => Math.round(c + (FAR[i] - c) * t))
 
     const draw = (time: number, dt: number) => {
@@ -139,10 +139,10 @@ export function VortexDrill({ progress, className }: { progress: MotionValue<num
 
       // regolith ground + surface line
       const g = ctx.createLinearGradient(0, surfaceY, 0, H)
-      g.addColorStop(0, "rgba(98,167,234,0.12)"); g.addColorStop(1, "rgba(12,27,72,0)")
+      g.addColorStop(0, "rgba(163,230,53,0.12)"); g.addColorStop(1, "rgba(25,25,25,0)")
       ctx.fillStyle = g; ctx.fillRect(0, surfaceY, W, H - surfaceY)
       const sl = ctx.createLinearGradient(0, 0, W, 0)
-      sl.addColorStop(0, "rgba(242,234,30,0)"); sl.addColorStop(0.5, "rgba(242,234,30,0.7)"); sl.addColorStop(1, "rgba(242,234,30,0)")
+      sl.addColorStop(0, "rgba(163,230,53,0)"); sl.addColorStop(0.5, "rgba(163,230,53,0.7)"); sl.addColorStop(1, "rgba(163,230,53,0)")
       ctx.strokeStyle = sl; ctx.lineWidth = 1.2
       ctx.beginPath(); ctx.moveTo(0, surfaceY); ctx.lineTo(W, surfaceY); ctx.stroke()
 
@@ -188,7 +188,7 @@ export function VortexDrill({ progress, className }: { progress: MotionValue<num
 
       // glow at the funnel mouth
       const mouth = ctx.createRadialGradient(axisX, surfaceY, 4, axisX, surfaceY, Rmax)
-      mouth.addColorStop(0, "rgba(98,167,234,0.34)"); mouth.addColorStop(1, "rgba(242,234,30,0)")
+      mouth.addColorStop(0, "rgba(163,230,53,0.34)"); mouth.addColorStop(1, "rgba(163,230,53,0)")
       ctx.save(); ctx.translate(0, surfaceY); ctx.scale(1, squash * 1.6); ctx.translate(0, -surfaceY)
       ctx.fillStyle = mouth; ctx.beginPath(); ctx.arc(axisX, surfaceY, Rmax, 0, Math.PI * 2); ctx.fill(); ctx.restore()
 
@@ -198,14 +198,14 @@ export function VortexDrill({ progress, className }: { progress: MotionValue<num
       const rig = rigGeometry(axisX, surfaceY, pw, tall, restY)
       drawRigBack(ctx, rig, scale)
       // tether pays out from the winch at the top of the rig down to the pod
-      ctx.strokeStyle = "rgba(248,244,142,0.85)"; ctx.lineWidth = 1.4
+      ctx.strokeStyle = "rgba(190,242,100,0.85)"; ctx.lineWidth = 1.4
       ctx.beginPath(); ctx.moveTo(axisX, rig.topY + 6 * scale); ctx.lineTo(axisX, podY + tall * 0.02); ctx.stroke()
 
       // "protect" rings around the pod
       if (rings > 0.02) {
         for (let i = 0; i < 3; i++) {
           const f = (time * 0.6 + i / 3) % 1
-          ctx.strokeStyle = `rgba(242,234,30,${(rings * (1 - f) * 0.75).toFixed(3)})`
+          ctx.strokeStyle = `rgba(163,230,53,${(rings * (1 - f) * 0.75).toFixed(3)})`
           ctx.lineWidth = 1.4
           ctx.beginPath(); ctx.ellipse(axisX, podY + ph * 0.8, pw * (1.3 + f * 3), ph * (0.8 + f * 1.1), 0, 0, Math.PI * 2); ctx.stroke()
         }
@@ -215,9 +215,9 @@ export function VortexDrill({ progress, className }: { progress: MotionValue<num
       if (label > 0.02) {
         const lx = axisX + pw * 2
         ctx.globalAlpha = label
-        ctx.strokeStyle = "rgba(248,244,142,0.8)"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2
+        ctx.strokeStyle = "rgba(190,242,100,0.8)"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.2
         ctx.beginPath(); ctx.moveTo(lx, surfaceY); ctx.lineTo(lx, podY + ph + augerL); ctx.stroke(); ctx.setLineDash([])
-        ctx.fillStyle = "#f8f48e"; ctx.font = `600 ${Math.round(11 * Math.min(scale, 1.3))}px 'Space Grotesk', sans-serif`; ctx.textAlign = "left"
+        ctx.fillStyle = "#bef264"; ctx.font = `600 ${Math.round(11 * Math.min(scale, 1.3))}px 'Space Grotesk', sans-serif`; ctx.textAlign = "left"
         ctx.fillText("~30 cm target", lx + 8, (surfaceY + podY + ph + augerL) / 2)
         ctx.globalAlpha = 1
       }
@@ -235,11 +235,11 @@ export function VortexDrill({ progress, className }: { progress: MotionValue<num
       // simple stand-in drawn until the model has loaded (or without WebGL)
       const px = axisX - pw / 2
       const body = ctx.createLinearGradient(px, 0, px + pw, 0)
-      body.addColorStop(0, "#cfc8b4"); body.addColorStop(0.45, "#f4f8ff"); body.addColorStop(1, "#bdb6a2")
+      body.addColorStop(0, "#cfc8b4"); body.addColorStop(0.45, "#ffffff"); body.addColorStop(1, "#bdb6a2")
       ctx.fillStyle = body
       ctx.beginPath(); ctx.roundRect(px, podY, pw, ph, pw * 0.2); ctx.fill()
-      ctx.fillStyle = "rgba(12,27,72,0.55)"; ctx.beginPath(); ctx.roundRect(px + pw * 0.22, podY + ph * 0.14, pw * 0.56, ph * 0.1, 3); ctx.fill()
-      ctx.fillStyle = "rgba(12,27,72,0.25)"; ctx.fillRect(px, podY + ph * 0.86, pw, ph * 0.05)
+      ctx.fillStyle = "rgba(25,25,25,0.55)"; ctx.beginPath(); ctx.roundRect(px + pw * 0.22, podY + ph * 0.14, pw * 0.56, ph * 0.1, 3); ctx.fill()
+      ctx.fillStyle = "rgba(25,25,25,0.25)"; ctx.fillRect(px, podY + ph * 0.86, pw, ph * 0.05)
 
       // auger (spinning helix)
       const ay = podY + ph

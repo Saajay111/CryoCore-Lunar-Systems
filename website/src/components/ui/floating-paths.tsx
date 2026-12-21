@@ -46,7 +46,7 @@ export function FloatingPaths({ position = 1, className }: { position?: 1 | -1; 
     <div ref={ref} aria-hidden className={cn("pointer-events-none absolute inset-0 -z-10", className)}>
       {/* lines stay full strength at the edges and fade where the reading happens */}
       <div className="sticky top-0 h-screen max-h-full w-full overflow-hidden [mask-image:radial-gradient(ellipse_62%_58%_at_45%_48%,rgba(0,0,0,0.12)_35%,black_100%)]">
-        <svg className="h-full w-full text-glacier" viewBox="0 0 696 316" preserveAspectRatio="none" fill="none">
+        <svg className="h-full w-full text-lemon" viewBox="0 0 696 316" preserveAspectRatio="none" fill="none">
           {set(false)}
           {set(true)}
         </svg>

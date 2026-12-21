@@ -8,10 +8,10 @@ import { SectionHeading } from "./shared";
 
 type Step = { n: string; title: string; body: string; side: "l" | "r"; range: [number, number] };
 const steps: Step[] = [
-  { n: "01 — Deploy", title: "Set down on the surface.", body: "The system is placed on the lunar surface.", side: "l", range: [0.0, 0.2] },
-  { n: "02 — Burrow", title: "Down through the regolith.", body: "The proposed dual counter-rotating auger assembly is intended to move the pod into the regolith.", side: "r", range: [0.26, 0.5] },
-  { n: "03 — Position", title: "Settle at depth.", body: "The current concept targets a subsurface depth of approximately 30 cm.", side: "l", range: [0.56, 0.76] },
-  { n: "04 — Protect", title: "Let the soil do the work.", body: "Surrounding regolith may provide passive thermal protection; performance requires testing.", side: "r", range: [0.82, 1.0] },
+  { n: "01 / Deploy", title: "Set down on the surface.", body: "The system is placed on the lunar surface.", side: "l", range: [0.0, 0.2] },
+  { n: "02 / Burrow", title: "Down through the regolith.", body: "The proposed dual counter-rotating auger assembly is intended to move the pod into the regolith.", side: "r", range: [0.26, 0.5] },
+  { n: "03 / Position", title: "Settle at depth.", body: "The current concept targets a subsurface depth of approximately 30 cm.", side: "l", range: [0.56, 0.76] },
+  { n: "04 / Protect", title: "Let the soil do the work.", body: "Surrounding regolith may provide passive thermal protection; performance requires testing.", side: "r", range: [0.82, 1.0] },
 ];
 
 function StepText({ p, s }: { p: MotionValue<number>; s: Step }) {
@@ -21,7 +21,7 @@ function StepText({ p, s }: { p: MotionValue<number>; s: Step }) {
   const left = s.side === "l";
   return (
     <div className={`pointer-events-none absolute inset-x-6 bottom-[9%] z-10 text-center md:inset-x-auto md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:max-w-sm ${left ? "md:left-[5vw] md:text-left" : "md:right-[5vw] md:text-right"}`}>
-      <motion.div style={{ opacity, y }} className="[text-shadow:0_2px_24px_rgba(12,27,72,0.95)]">
+      <motion.div style={{ opacity, y }} className="[text-shadow:0_2px_24px_rgba(25,25,25,0.95)]">
         <p className="font-display mb-3 text-[11px] font-medium uppercase tracking-[0.3em] text-lemon">{s.n}</p>
         <h3 className="font-display text-3xl font-semibold leading-[1.05] tracking-tight text-cream md:text-5xl">{s.title}</h3>
         <p className="mt-4 text-sm leading-relaxed text-cream/80 md:text-lg">{s.body}</p>
@@ -55,8 +55,9 @@ export function Innovation(): ReactNode {
   const bar = useTransform(p, [0, 1], [0, 1]);
 
   return (
-    <section id="cryocore" className="relative">
+    <section id="cryocore" className="lime-lead relative">
       <WordHeroPage
+        className="innovation-word-stage"
         prefix="CryoCore is designed to"
         items={["deploy.", "burrow.", "shelter.", "connect.", "protect."]}
         outro={
@@ -90,7 +91,7 @@ export function Innovation(): ReactNode {
       </div>
 
       <div className="mx-auto w-full max-w-7xl px-6 md:px-10">
-        <p className="text-xs text-muted">Schematic illustration of the concept — not a depiction of test results.</p>
+        <p className="text-xs text-muted">Schematic illustration of the concept. This does not depict test results.</p>
       </div>
       <HorizontalTimeline items={partItems} itemWidth="min(78vw, 27rem)" className="pb-12" />
     </section>

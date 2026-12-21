@@ -77,7 +77,7 @@ const LIGHT: Settings = {
   specular: 1, halo: 0, shadow: 1, ripple: 1,
   bounce: 0, response: 0.42, startSize: 0.2, startZoom: 2.6, glide: 2.3, present: 2.4, drift: 0.12, swell: 0.5, focus: 1,
   sheen: 1, lightTurn: 0.9,
-  hold: 1, background: "#e9e9eb", plateColor: "#ffffff", logoColor: "#0e1428",
+  hold: 1, background: "#e9e9eb", plateColor: "#ffffff", logoColor: "#101010",
 }
 
 const LOOKS: Record<Look, Settings> = {
@@ -87,7 +87,7 @@ const LOOKS: Record<Look, Settings> = {
     halo: 1, shadow: 0, ripple: 0.5, startZoom: 1.6, drift: 0.05,
     opticalDepth: 0.75, bevelWidth: 0.22, dispersion: 0.9,
     colorBleed: 0.45, corner: 5, cornerPull: 1.4, edgeSmear: 1.2, tilt: 0, cornerWidth: 1.2, cornerFocus: 0.4,
-    background: "#000000", plateColor: "#05070b", logoColor: "#ffffff",
+    background: "#000000", plateColor: "#000000", logoColor: "#ffffff",
   },
 }
 
@@ -1102,7 +1102,7 @@ export function GlassReveal21st({ tuning, ...props }: GlassReveal21stProps) {
       logo={MARK_21ST}
       label="21st.dev"
       look="light"
-      logoColor="#0045ff"
+      logoColor="#a3e635"
       logoScale={0.6}
       finalScale={0.8}
       {...props}

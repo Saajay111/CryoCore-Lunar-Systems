@@ -5,6 +5,11 @@ import { GlassIconReveal } from "@/components/ui/liquid-glass-logo-reveal";
 const logo = `${import.meta.env.BASE_URL}logos/mark.svg`; // swap this file to change the logo
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// A visit to the top of the site always starts with the intro, even from a #home or #airlock link or a reload.
+// Runs before the page renders, so the browser has nothing to jump to. Other section links still go straight there.
+if (["#home", "#airlock"].includes(window.location.hash)) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+if (!window.location.hash) window.history.scrollRestoration = "manual";
+
 /**
  * Full-screen opening: the mark lands as a liquid-glass droplet, the glass lets go, then the screen lifts to reveal the site.
  * The hero is already mounted underneath, so its frame sequence loads while this plays.
@@ -29,9 +34,9 @@ export function Opening() {
     <AnimatePresence>
       {open && (
         <motion.div key="opening" exit={reducedMotion() ? { opacity: 0 } : { y: "-100%" }} transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[9000] bg-[#f4f6fa]">
+          className="fixed inset-0 z-[9000] bg-[#fcfcfc]">
           <GlassIconReveal logo={logo} label="CryoCore Lunar Systems logo" look="light" originalColors loop={false}
-            background="#f4f6fa" tileSize={340} logoScale={0.58} finalScale={0.9} tuning={{ startZoom: 1.2, shadow: 1.6 }} className="absolute inset-0" />
+            background="#fcfcfc" tileSize={340} logoScale={0.58} finalScale={0.9} tuning={{ startZoom: 1.2, shadow: 1.6 }} className="absolute inset-0" />
           <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reducedMotion() ? 0 : 2.3, duration: 0.8 }}
             className="font-display pointer-events-none absolute inset-x-0 bottom-[11%] text-center text-lg font-bold tracking-[0.35em] text-black md:text-2xl">
             CRYOCORE <span className="block pt-2 text-[10px] font-bold text-black md:text-xs">LUNAR SYSTEMS</span>

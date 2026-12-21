@@ -2,27 +2,27 @@
 @import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
 
-/* Colours live in a non-inline theme so a section can re-map them (see .on-white) */
+/* Colours live in a non-inline theme so a section can re-map them (see .on-space) */
 @theme {
-  --color-navy: #0c1b48;
-  --color-navy-2: #12265e;
-  --color-panel: #1a3172;
-  --color-lemon: #f2ea1e;
-  --color-lemon-light: #f8f48e;
-  --color-glacier: #62a7ea;
-  --color-cream: #f4f8ff;
-  --color-muted: #a8bfe6;
+  --color-navy: #000000;
+  --color-navy-2: #0a0a0a;
+  --color-panel: #131313;
+  --color-lemon: #a3e635;
+  --color-lemon-light: #bef264;
+  --color-glacier: #a3e635;
+  --color-cream: #ffffff;
+  --color-muted: #a6a6a6;
 
-  --color-background: #0c1b48;
-  --color-foreground: #f4f8ff;
-  --color-primary: #f2ea1e;
-  --color-primary-foreground: #0c1b48;
-  --color-accent: #1a3172;
-  --color-accent-foreground: #f4f8ff;
-  --color-ring: #f2ea1e;
-  --color-input: #1a3172;
-  --color-secondary: #1a3172;
-  --color-secondary-foreground: #f4f8ff;
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  --color-primary: #a3e635;
+  --color-primary-foreground: #000000;
+  --color-accent: #131313;
+  --color-accent-foreground: #ffffff;
+  --color-ring: #a3e635;
+  --color-input: #131313;
+  --color-secondary: #131313;
+  --color-secondary-foreground: #ffffff;
   --color-destructive: #ef4444;
 }
 
@@ -52,29 +52,19 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 80px; color-scheme: dark; }
 body {
-  margin: 0; background: #0c1b48; color: #f4f8ff;
+  margin: 0; background: #000000; color: #ffffff;
   font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
-::selection { background: #f2ea1e; color: #0c1b48; }
+::selection { background: #a3e635; color: #000000; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Ambient colour field behind the whole page: deep navy with a warm coral bloom */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60vw 50vh at 85% 8%, rgba(98,167,234,.22), transparent 70%),
-    radial-gradient(55vw 55vh at 5% 70%, rgba(98,167,234,.22), transparent 70%),
-    radial-gradient(50vw 40vh at 60% 100%, rgba(98,167,234,.10), transparent 70%),
-    #0c1b48;
-}
-
 /* Fluted-glass ribbing */
 .fluted {
-  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, rgba(12,27,72,.10) 2px 7px);
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, rgba(25,25,25,.10) 2px 7px);
   backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
 }
 /* Frosted glass card */
@@ -82,15 +72,15 @@ body::before {
   background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
   border: 1px solid rgba(255,255,255,.14);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 10px 40px rgba(4,10,32,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  box-shadow: 0 10px 40px rgba(11,11,11,.35), inset 0 1px 0 rgba(255,255,255,.12);
 }
 
 /*
- * Liquid-glass card surface — same recipe as liquid-glass-button.tsx:
+ * Liquid-glass card surface : same recipe as liquid-glass-button.tsx:
  *  ::before = SVG-displaced backdrop (#container-glass, rendered by <LiquidGlassFilter />)
  *  ::after  = bright inset rim shadows
  * Browsers without SVG backdrop filters keep the plain blur from the first declaration.
- * NOTE: don't put a filter/opacity/backdrop-filter on an ancestor of these cards — that
+ * NOTE: don't put a filter/opacity/backdrop-filter on an ancestor of these cards : that
  * isolates the backdrop and removes the effect.
  */
 .liquid-glass {
@@ -120,20 +110,91 @@ body::before {
     0 0 12px rgba(0,0,0,.15);
 }
 .liquid-glass-ribbed {
-  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, rgba(12,27,72,.08) 2px 7px), linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, rgba(25,25,25,.08) 2px 7px), linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
 }
 
 /* Light streaming along the floating paths (dash pattern repeats twice per unit length) */
 @keyframes path-flow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-/* White sections: the same components, with light-background colours */
-.on-white {
-  background: #ffffff; color: #0c1b48;
-  text-shadow: 0 0 4px #fff, 0 0 12px #fff, 0 0 20px #fff; /* keeps text crisp over the moving lines */
-  --color-white: #0c1b48; /* hairlines and ghost text */
-  --color-navy: #ffffff;
-  --color-cream: #0c1b48;
-  --color-muted: #46547f;
-  --color-lemon: #2470c4; /* yellow is unreadable on white, so accents turn deep glacier */
-  --color-lemon-light: #62a7ea;
+/* Reading sections share the space palette while retaining their animated blue paths. */
+.on-dark {
+  background: #000000;
+  color: #ffffff;
+  text-shadow: none;
+}
+
+/* Sections that used to sit on the light sky: same components, re-coloured for the dark particle field */
+.on-space {
+  color: #ffffff;
+  --color-navy: #ffffff;  /* headings and filled controls */
+  --color-white: #0f0f0f; /* cards */
+  --color-cream: #000000; /* text on filled controls */
+}
+.on-space .bg-lemon { color: #000000; }
+.on-space .bg-navy.text-lemon { color: #3f6212; }
+
+
+/* Peak Chart responds to pointer and keyboard interaction without shifting its layout. */
+[data-peak-chart] {
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+[data-peak-chart]:focus-within {
+  box-shadow: 0 0 0 1px rgba(163,230,53,.5), 0 16px 36px rgba(25,25,25,.2);
+}
+[data-peak-chart] [data-part="interaction"]:focus-visible {
+  outline: 2px solid #a3e635;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-peak-chart]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 1px rgba(163,230,53,.35), 0 16px 36px rgba(25,25,25,.2);
+  }
+}
+
+/* Reuse Peak Chart's blue-to-white rim as an accent on larger surfaces. */
+.glow-edge {
+  isolation: isolate;
+  --edge-glow-x: 50%;
+  --edge-glow-opacity: 0.8;
+}
+.glow-edge::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: min(11rem, 45%);
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--edge-glow-opacity);
+  background:
+    radial-gradient(ellipse 24% 2px at var(--edge-glow-x) 100%, rgba(255,255,255,.9), rgba(190,242,100,.7) 40%, transparent 100%),
+    radial-gradient(ellipse 45% 42% at var(--edge-glow-x) 108%, rgba(255,255,255,.3), rgba(190,242,100,.25) 25%, rgba(163,230,53,.15) 50%, transparent 78%),
+    radial-gradient(ellipse 70% 90% at var(--edge-glow-x) 140%, rgba(163,230,53,.22), transparent 75%);
+}
+.glow-edge-left { --edge-glow-x: 24%; }
+.glow-edge-right { --edge-glow-x: 76%; }
+.glow-edge-soft { --edge-glow-opacity: 0.5; }
+
+/* The contact section has its own opaque vignette; place its rim above that layer. */
+#contact.glow-edge::after { z-index: 0; }
+
+/* Sections 2 and 4: black and lime lead, white is the accent. */
+.lime-lead, .lime-lead .on-dark {
+  color: #a3e635;
+  --color-cream: #a3e635;  /* headings and copy */
+  --color-white: #a3e635;  /* rules, outlines, waiting words */
+  --color-muted: #86b83a;  /* secondary copy */
+  --color-lemon: #ffffff;  /* highlights */
+  --color-lemon-light: #ffffff;
+}
+
+
+/* The rotating CryoCore title fills its entire stage with lime. */
+.innovation-word-stage > div:first-child {
+  background: #a3e635;
+  color: #fff;
+  --color-cream: #fff;
+  --color-lemon: #fff;
+  --color-white: #fff;
 }
