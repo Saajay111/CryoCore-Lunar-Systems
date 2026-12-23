@@ -1,3 +1,4 @@
+import { navItems } from "@/lib/nav";
 import { LiquidGlassFilter } from "@/components/ui/liquid-glass-filter";
 import { ParticleDrift } from "@/components/ui/particle-drift";
 import { FloatingNav } from "@/components/ui/floating-navbar";
@@ -9,13 +10,6 @@ import { Innovation } from "@/sections/Innovation";
 import { Engineering } from "@/sections/Engineering";
 import { Applications } from "@/sections/Applications";
 import { About } from "@/sections/About";
-
-const navItems = [
-  { name: "The Challenge", link: "#challenge" },
-  { name: "CryoCore", link: "#cryocore" },
-  { name: "Engineering", link: "#engineering" },
-  { name: "Applications", link: "#applications" },
-];
 
 export default function App() {
   return (

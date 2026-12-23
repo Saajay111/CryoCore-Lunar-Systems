@@ -24,7 +24,7 @@ export function About() {
           <h2 className="font-display text-4xl font-bold leading-[1.05] md:text-7xl">The future of lunar<br /><em className="font-medium not-italic text-lemon">exploration starts here.</em></h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-muted">Follow the development of CryoCore as the concept moves through design, prototyping and evaluation.</p>
           <div className="mt-10 flex justify-center">
-            <ButtonWithIcon href="https://github.com/Saajay111/nightroot-lunar-systems" newTab>View project on GitHub</ButtonWithIcon>
+            <ButtonWithIcon href="https://github.com/Saajay111/CryoCore-Lunar-Systems" newTab>View project on GitHub</ButtonWithIcon>
           </div>
         </div>
       </section>

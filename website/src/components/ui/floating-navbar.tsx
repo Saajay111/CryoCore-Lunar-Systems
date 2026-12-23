@@ -12,12 +12,12 @@ export const FloatingNav = ({
   navItems,
   className,
 }: {
-  navItems: { name: string; link: string; icon?: React.ReactNode }[];
+  navItems: { name: string; short?: string; link: string; icon?: React.ReactNode }[];
   className?: string;
 }) => {
   const { scrollY } = useScroll();
   const [visible, setVisible] = useState(false);
-  const active = useActiveSection(navItems.map((n) => n.link.slice(1)).concat("about"));
+  const active = useActiveSection(navItems.map((n) => n.link.slice(1)));
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const hero = document.getElementById("home");
@@ -43,11 +43,10 @@ export const FloatingNav = ({
                   className={cn("relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-300", on ? "text-cream" : "text-muted hover:text-cream")}>
                   {on && <motion.span layoutId="floating-nav-active" transition={{ type: "spring", stiffness: 380, damping: 32 }} className="absolute inset-0 rounded-full bg-white/12 ring-1 ring-inset ring-lemon/40" />}
                   <span className="relative hidden sm:block">{n.name}</span>
-                  <span className="relative block sm:hidden">{n.icon ?? n.name.slice(0, 3)}</span>
+                  <span className="relative block sm:hidden">{n.icon ?? n.short ?? n.name.slice(0, 3)}</span>
                 </a>
               );
             })}
-            <a href="#team" className="ml-1 rounded-full bg-lemon px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-lemon-light">Our Team</a>
           </nav>
         </motion.div>
       )}

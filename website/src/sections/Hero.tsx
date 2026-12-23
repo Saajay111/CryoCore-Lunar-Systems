@@ -1,3 +1,4 @@
+import { navItems } from "@/lib/nav";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { HardwareCallout, onTrack, type Track } from "@/components/ui/hardware-callout";
@@ -11,7 +12,7 @@ const SRC_H = 900;
 const frameUrl = (i: number) => `${base}frames/f_${String(i + 1).padStart(3, "0")}.webp`;
 
 const ticker = ["Self-burrowing pod", "Dual counter-rotating augers", "Regolith as thermal shield", "30 cm target depth", "Solar surface station", "Tethered link", "Conrad Challenge · Innovation Stage"];
-const nav: [string, string][] = [["The Challenge", "#challenge"], ["CryoCore", "#cryocore"], ["Engineering", "#engineering"], ["Applications", "#applications"]];
+const nav: [string, string][] = navItems.map((n) => [n.name, n.link]);
 
 /**
  * Part notes, anchored in source-frame coordinates (0–1) of the fully exploded frame.
@@ -93,7 +94,7 @@ export function Hero() {
   const { w, h } = useViewport();
   const mobile = w < 768;
   const { frames, loaded } = useFrames();
-  const activeSection = useActiveSection(["challenge", "cryocore", "engineering", "applications"]);
+  const activeSection = useActiveSection(navItems.map((n) => n.link.slice(1)));
   const ready = loaded >= FRAMES;
   const lastDrawn = useRef(-1);
 
@@ -165,7 +166,6 @@ export function Hero() {
                 );
               })}
             </nav>
-            <a href="#team" className="rounded-full bg-navy px-4 py-2 text-xs font-semibold text-lemon transition hover:bg-panel">Our Team ↗</a>
           </header>
 
           {/* poster headline, sitting behind the product */}
