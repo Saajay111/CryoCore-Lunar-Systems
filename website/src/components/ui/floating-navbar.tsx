@@ -20,8 +20,9 @@ export const FloatingNav = ({
   const active = useActiveSection(navItems.map((n) => n.link.slice(1)));
 
   useMotionValueEvent(scrollY, "change", (y) => {
+    // Only appear once the hero's own pinned nav has scrolled off, so two bars are never visible together.
     const hero = document.getElementById("home");
-    const end = hero ? hero.offsetHeight - window.innerHeight * 0.6 : 600;
+    const end = hero ? hero.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 96 : 600;
     setVisible(y > end);
   });
 
