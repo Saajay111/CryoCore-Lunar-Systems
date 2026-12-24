@@ -1,99 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from "motion/react";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { Camera } from "lucide-react";
-
-type Member = { name: string; initials: string; role: string; grade: string; owns: string[]; hue: string; photo?: string; video?: string };
-
-const photo = (f: string) => `${import.meta.env.BASE_URL}team/${f}`;
-
-const team: Member[] = [
-  { name: "Varun Surianarayanan", initials: "VS", role: "Team Lead & Systems Integration", grade: "10th grade", owns: ["Keeps CAD, research and the business plan aimed at one goal", "Integration of pod, station and tether"], hue: "from-[#a3e635] to-[#4d7c0f]", photo: photo("varun.jpg") },
-  { name: "Saketh Chokkaraju", initials: "SC", role: "Mechanical Design & CAD", grade: "10th grade", owns: ["Pod envelope and auger assembly in CAD", "Assembly and fit"], hue: "from-[#bef264] to-[#a3e635]", photo: photo("saketh.jpg"), video: photo("saketh.mp4") },
-  { name: "Sathvik Chokkaraju", initials: "SC", role: "Thermal Research & Analysis", grade: "10th grade", owns: ["Regolith thermal data and sources", "Modelling the temperature benefit"], hue: "from-[#a3e635] to-[#2a2a2a]", photo: photo("sathvik.jpg") },
-  { name: "Aprateem Sinha", initials: "AS", role: "Prototyping & Testing", grade: "9th grade", owns: ["Physical prototype build", "Test plan for movement and stability"], hue: "from-[#c7c7c7] to-[#4d7c0f]" },
-  { name: "Aajay K. Sutharsanam", initials: "AS", role: "Business Strategy & Outreach", grade: "9th grade", owns: ["Market, customers and budget", "Communication and this website"], hue: "from-[#bef264] to-[#222222]", photo: photo("aajay.jpg") },
-];
-
-/** Looping clip with sound. Plays only while on screen; if the browser blocks audio autoplay it starts muted and unmutes on the first tap, click or key press. */
-function LoopClip({ src, poster, label, className }: { src: string; poster?: string; label: string; className?: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    let visible = false;
-    const unmute = () => { v.muted = false; if (visible) void v.play().catch(() => {}); };
-    const events = ["pointerdown", "keydown"] as const;
-    const start = () => {
-      v.muted = false;
-      v.play().catch(() => {
-        v.muted = true;
-        v.play().catch(() => {});
-        events.forEach((e) => window.addEventListener(e, unmute, { once: true }));
-      });
-    };
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible) start(); else v.pause();
-    }, { threshold: 0.5 });
-    io.observe(v);
-    return () => { io.disconnect(); events.forEach((e) => window.removeEventListener(e, unmute)); };
-  }, []);
-  return <video ref={ref} src={src} poster={poster} loop playsInline preload="auto" aria-label={label} className={className} />;
-}
-
-/** Card Deal–style scroll effect: each card rises from a lower corner, near edge-on, then untwists into its slot. */
-function DealCard({ m, i, p, reduce }: { m: Member; i: number; p: MotionValue<number>; reduce: boolean }) {
-  const [flipped, setFlipped] = useState(false);
-  const a = i * 0.11;
-  const b = a + 0.34;
-  const fromLeft = i < 2 ? -1 : i > 2 ? 1 : 0;
-  const y = useTransform(p, [a, b], [reduce ? 0 : 260, 0]);
-  const x = useTransform(p, [a, b], [reduce ? 0 : fromLeft * -90, 0]);
-  const rotateZ = useTransform(p, [a, b], [reduce ? 0 : fromLeft * 16, 0]);
-  const rotateX = useTransform(p, [a, b], [reduce ? 0 : 68, 0]);
-  const opacity = useTransform(p, [a, a + 0.12], [reduce ? 1 : 0, 1]);
-
-  return (
-    <motion.li style={{ y, x, rotateZ, rotateX, opacity, transformPerspective: 900 }} className="list-none">
-      <button
-        type="button"
-        onClick={() => setFlipped((f) => !f)}
-        aria-pressed={flipped}
-        aria-label={`${m.name}, ${m.role}. ${flipped ? "Show front" : "Show what they own"}`}
-        className="group block aspect-[3/4.2] w-full [perspective:1000px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lemon"
-      >
-        <motion.span animate={{ rotateY: flipped ? 180 : 0 }} transition={{ type: "spring", stiffness: 140, damping: 18 }} className="relative block h-full w-full [transform-style:preserve-3d]">
-          {/* front */}
-          <span className="absolute inset-0 flex flex-col items-center overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.09] to-white/[0.02] p-6 text-center [backface-visibility:hidden]">
-            <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-lemon/70 to-transparent" />
-            <span className="mt-4 h-1.5 w-14 rounded-full bg-white/20" aria-hidden />
-            {m.video && !reduce ? (
-              <LoopClip src={m.video} poster={m.photo} label={`Looping clip of ${m.name}`} className="mt-8 h-28 w-28 rounded-full border border-white/25 object-cover shadow-[0_10px_40px_-8px_rgba(163,230,53,0.6)]" />
-            ) : m.photo ? (
-              <img src={m.photo} alt={`Portrait of ${m.name}`} width={112} height={112} loading="lazy" className="mt-8 h-28 w-28 rounded-full border border-white/25 object-cover shadow-[0_10px_40px_-8px_rgba(163,230,53,0.6)]" />
-            ) : (
-              <span className={`font-display mt-8 grid h-28 w-28 place-items-center rounded-full bg-gradient-to-br ${m.hue} text-3xl font-bold text-black shadow-[0_10px_40px_-8px_rgba(163,230,53,0.6)]`}>{m.initials}</span>
-            )}
-            <span className="font-display mt-6 text-lg font-semibold leading-tight text-cream">{m.name}</span>
-            <span className="mt-2 text-sm leading-snug text-lemon">{m.role}</span>
-            <span className="mt-auto text-[11px] uppercase tracking-[0.2em] text-muted">{m.grade} · Skyview HS</span>
-            <span className="mt-2 text-[10px] uppercase tracking-[0.25em] text-cream/40 transition group-hover:text-lemon">Tap to flip ↻</span>
-          </span>
-          {/* back */}
-          <span className="absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-lemon/40 bg-panel p-6 text-left [backface-visibility:hidden] [transform:rotateY(180deg)]">
-            <span className="font-display text-[11px] uppercase tracking-[0.25em] text-lemon">What {m.name.split(" ")[0]} owns</span>
-            <span className="mt-5 flex flex-col gap-4">
-              {m.owns.map((o) => (
-                <span key={o} className="flex gap-3 text-sm leading-relaxed text-cream/90"><span className="mt-2 h-px w-4 shrink-0 bg-lemon" />{o}</span>
-              ))}
-            </span>
-            <span className="mt-auto text-[10px] uppercase tracking-[0.25em] text-cream/40">Tap to flip back ↻</span>
-          </span>
-        </motion.span>
-      </button>
-    </motion.li>
-  );
-}
 
 export function Team() {
   const reduce = !!useReducedMotion();
@@ -104,10 +11,6 @@ export function Team() {
   const photoRotate = useTransform(pp, [0, 1], [reduce ? 0 : 24, 0]);
   const photoScale = useTransform(pp, [0, 1], [reduce ? 1 : 1.06, 1]);
   const photoY = useTransform(pp, [0, 1], [reduce ? 0 : 40, 0]);
-
-  // Card deal driven by the grid's own scroll progress
-  const gridRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: gp } = useScroll({ target: gridRef, offset: ["start 92%", "start 25%"] });
 
   return (
     <section id="team" className="relative overflow-hidden px-6 py-24 md:px-10 md:py-32">
@@ -134,14 +37,6 @@ export function Team() {
               </div>
             </div>
           </motion.div>
-        </div>
-
-        <div ref={gridRef} className="mt-24">
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {team.map((m, i) => (
-              <DealCard key={m.name} m={m} i={i} p={gp} reduce={reduce} />
-            ))}
-          </ul>
         </div>
       </div>
     </section>
